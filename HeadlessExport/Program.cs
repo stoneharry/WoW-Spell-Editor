@@ -79,7 +79,7 @@ namespace HeadlessExport
             50236, // Broggok
             50246, // Xannallan
             52046, // Torthridath
-            50255, // Apolalypse Shade
+            50255, // Apocalypse Shade
             // The Vault
             60119, // Archmage Tervosh
             // Southport
@@ -230,6 +230,9 @@ namespace HeadlessExport
                         // Morgath Ironbelly
                         else if (npcId == 52289u)
                             values.Add("0.15");
+                        // Apocalypse Shade
+                        else if (npcId == 50255u)
+                            values.Add("0.18");
                         // Default
                         else
                             values.Add("0.4");
