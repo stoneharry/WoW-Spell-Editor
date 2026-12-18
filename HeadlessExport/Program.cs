@@ -239,6 +239,9 @@ namespace HeadlessExport
                         values.Add("''");
                     else if (name.Equals("type_flags"))
                         values.Add("0");
+                    // CREATURE_TYPE_NON_COMBAT_PET, the client's vanity pet name option checks it
+                    else if (name.Equals("type"))
+                        values.Add("12");
                     else if (name.Equals("HealthModifier"))
                         values.Add("1");
                     else
