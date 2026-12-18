@@ -205,7 +205,7 @@ namespace HeadlessExport
                     {
                         // Shrink Magtheridon since his model is massive
                         if (npcId == 52304u)
-                            values.Add("0.08");
+                            values.Add("0.06");
                         // Blight Worm or Theodosius or Torthridath or Xannallan
                         else if (npcId == 50058u || npcId == 50119u || npcId == 52046u || npcId == 50246u)
                             values.Add("0.11");
