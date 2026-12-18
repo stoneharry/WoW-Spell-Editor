@@ -209,6 +209,9 @@ namespace HeadlessExport
                         // Blight Worm or Theodosius or Torthridath or Xannallan
                         else if (npcId == 50058u || npcId == 50119u || npcId == 52046u || npcId == 50246u)
                             values.Add("0.11");
+                        // Torthridath
+                        else if (npcId == 52046u)
+                            values.Add("0.06");
                         // Broggok
                         else if (npcId == 50236u)
                             values.Add("0.15");
@@ -221,6 +224,9 @@ namespace HeadlessExport
                         // Chrono-Lord Boss from Dalaran or Karthra'natir
                         else if (npcId == 50044u || npcId == 80063u)
                             values.Add("0.25");
+                        // Morgath Ironbelly
+                        else if (npcId == 52289u)
+                            values.Add("0.15");
                         // Default
                         else
                             values.Add("0.4");
