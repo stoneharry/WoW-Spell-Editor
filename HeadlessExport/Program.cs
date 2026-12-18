@@ -221,9 +221,12 @@ namespace HeadlessExport
                         // Flesh Golem
                         else if (npcId == 52181u)
                             values.Add("0.3");
-                        // Chrono-Lord Boss from Dalaran or Karthra'natir
-                        else if (npcId == 50044u || npcId == 80063u)
+                        // Karthra'natir
+                        else if (npcId == 80063u)
                             values.Add("0.25");
+                        // Chrono-Lord
+                        else if (npcId == 50044u)
+                            values.Add("0.11");
                         // Morgath Ironbelly
                         else if (npcId == 52289u)
                             values.Add("0.15");
