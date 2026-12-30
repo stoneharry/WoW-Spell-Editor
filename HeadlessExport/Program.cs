@@ -123,6 +123,30 @@ namespace HeadlessExport
                 SpellName = "Garvin Brasswind Pet", MemoryName = "Archhorologist Garvin Brasswind" } }
         };
 
+        private const string DEFAULT_PET_SCALE = "0.4";
+
+        // Bosses whose model is too large for the default, keyed by boss npc ID. Most pets end up 0.8 to 1.3 yards tall.
+        private static readonly Dictionary<uint, string> _petScales = new Dictionary<uint, string>
+        {
+            { 52304, "0.06" }, // Magtheridon
+            { 52289, "0.15" }, // Morgath Ironbelly
+            { 52181, "0.3" },  // Flesh Golem
+            { 50465, "0.28" }, // Xandris the Dishonored
+            { 50468, "0.22" }, // Mephisto the Pursuer
+            { 50017, "0.2" },  // Vipenthor
+            { 50044, "0.11" }, // Chrono-Lord Epoch
+            { 60017, "0.14" }, // Sewer Crocolisk
+            { 50113, "0.25" }, // Kathra'natir
+            { 50119, "0.11" }, // Theodosius
+            { 50123, "0.2" },  // Kyra Greybane
+            { 52193, "0.16" }, // Gravemind Pete
+            { 50058, "0.11" }, // Monstrous Blight Worm
+            { 50236, "0.15" }, // Broggok
+            { 50246, "0.07" }, // Xannallan
+            { 52046, "0.06" }, // Torthridath
+            { 50255, "0.18" }  // Apocalypse Shade
+        };
+
         private static readonly uint[] _gobjectGenerateId = new uint[]
         {
             50468, // Methisto
@@ -247,41 +271,13 @@ namespace HeadlessExport
                         values.Add("1.14286");
                     else if (name.Equals("scale"))
                     {
+                        string scale;
                         if (fixedPet != null)
                             values.Add(fixedPet.Scale);
-                        // Shrink Magtheridon since his model is massive
-                        else if (npcId == 52304u)
-                            values.Add("0.06");
-                        // Blight Worm or Theodosius or Torthridath or Xannallan
-                        else if (npcId == 50058u || npcId == 50119u || npcId == 52046u || npcId == 50246u)
-                            values.Add("0.11");
-                        // Torthridath
-                        else if (npcId == 52046u)
-                            values.Add("0.06");
-                        // Broggok
-                        else if (npcId == 50236u)
-                            values.Add("0.15");
-                        // Vipenthor
-                        else if (npcId == 50017u)
-                            values.Add("0.2");
-                        // Flesh Golem
-                        else if (npcId == 52181u)
-                            values.Add("0.3");
-                        // Karthra'natir
-                        else if (npcId == 80063u)
-                            values.Add("0.25");
-                        // Chrono-Lord
-                        else if (npcId == 50044u)
-                            values.Add("0.11");
-                        // Morgath Ironbelly
-                        else if (npcId == 52289u)
-                            values.Add("0.15");
-                        // Apocalypse Shade
-                        else if (npcId == 50255u)
-                            values.Add("0.18");
-                        // Default
+                        else if (_petScales.TryGetValue(npcId, out scale))
+                            values.Add(scale);
                         else
-                            values.Add("0.4");
+                            values.Add(DEFAULT_PET_SCALE);
                     }
                     else if (name.Equals("rank"))
                         values.Add("0");
